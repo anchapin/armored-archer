@@ -1,0 +1,438 @@
+{
+  "name": "explosion",
+  "route": "spritefx",
+  "tool": {
+    "name": "spritefx",
+    "repo": "https://github.com/HoangLong256/spritefx",
+    "license": "MIT",
+    "note": "example specs adapted at authoring time; no engine code vendored"
+  },
+  "seed": 11,
+  "fps": 15,
+  "frames": 20,
+  "canvas": [
+    48,
+    48
+  ],
+  "loop": false,
+  "impact_frame": 2,
+  "pivot": [
+    24,
+    24
+  ],
+  "palette": [
+    "#8b4513",
+    "#ff9800",
+    "#ffac14",
+    "#ffeb3b",
+    "#ffff4f",
+    "#ffffff",
+    "#228b22",
+    "#32b432",
+    "#616bba",
+    "#778fdb",
+    "#bbe9ec",
+    "#37aaa5",
+    "#9c27b0",
+    "#ba45ce",
+    "#ffc896",
+    "#ffc864",
+    "#47324b",
+    "#231925"
+  ],
+  "ramps": {
+    "blast": [
+      "#231925",
+      "#8b4513",
+      "#ff9800",
+      "#ffac14",
+      "#ffeb3b",
+      "#ffffff"
+    ],
+    "soot": [
+      "#231925",
+      "#8b4513"
+    ]
+  },
+  "spec": {
+    "name": "explosion",
+    "type": "explosion",
+    "canvas": [
+      48,
+      48
+    ],
+    "anchor": "center",
+    "fps": 15,
+    "seed": 11,
+    "outline": "#231925",
+    "ramps": {
+      "blast": {
+        "colors": [
+          "#231925",
+          "#8b4513",
+          "#ff9800",
+          "#ffac14",
+          "#ffeb3b",
+          "#ffffff"
+        ]
+      },
+      "soot": {
+        "colors": [
+          "#231925",
+          "#8b4513"
+        ]
+      }
+    },
+    "phases": [
+      {
+        "name": "contrast",
+        "ticks": 1
+      },
+      {
+        "name": "flash",
+        "ticks": 1,
+        "fast": true,
+        "events": [
+          "hit",
+          "shake:3"
+        ]
+      },
+      {
+        "name": "blast",
+        "ticks": 4,
+        "fast": true
+      },
+      {
+        "name": "burn",
+        "ticks": 8
+      },
+      {
+        "name": "linger",
+        "ticks": 6
+      }
+    ],
+    "layers": [
+      {
+        "id": "dark",
+        "kind": "shape",
+        "during": [
+          "contrast"
+        ],
+        "ramp": "soot",
+        "value": 0.1,
+        "shape": {
+          "sdf": "circle",
+          "r": 6
+        }
+      },
+      {
+        "id": "flash",
+        "kind": "shape",
+        "during": [
+          "flash"
+        ],
+        "ramp": "blast",
+        "role": "flash",
+        "value": 1.0,
+        "shape": {
+          "sdf": "star",
+          "points": 6,
+          "r": [
+            4,
+            9
+          ],
+          "rotate": 15
+        }
+      },
+      {
+        "id": "core",
+        "kind": "field",
+        "during": [
+          "blast",
+          "burn"
+        ],
+        "ramp": "blast",
+        "role": "fire",
+        "outline": "dark",
+        "flicker": true,
+        "value": {
+          "keys": [
+            [
+              0,
+              1.45
+            ],
+            [
+              0.5,
+              1.05
+            ],
+            [
+              1,
+              0.5
+            ]
+          ],
+          "ease": "in"
+        },
+        "mask": {
+          "sdf": "circle",
+          "r": {
+            "keys": [
+              [
+                0,
+                7
+              ],
+              [
+                0.3,
+                11
+              ],
+              [
+                1,
+                8
+              ]
+            ],
+            "ease": "out"
+          }
+        },
+        "noise": {
+          "kind": "worley",
+          "scale": 5,
+          "speed": 0.02,
+          "invert": true
+        },
+        "radial_falloff": 0.75,
+        "threshold": {
+          "keys": [
+            [
+              0,
+              0.0
+            ],
+            [
+              0.45,
+              0.05
+            ],
+            [
+              1,
+              0.6
+            ]
+          ],
+          "ease": "in"
+        }
+      },
+      {
+        "id": "ring",
+        "kind": "shape",
+        "during": [
+          "blast",
+          "burn"
+        ],
+        "ramp": "blast",
+        "role": "fire",
+        "outline": "dark",
+        "shape": {
+          "sdf": "ring",
+          "r": {
+            "keys": [
+              [
+                0,
+                8
+              ],
+              [
+                0.5,
+                17
+              ],
+              [
+                1,
+                17
+              ]
+            ],
+            "ease": "out3"
+          },
+          "width": {
+            "keys": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        "value": {
+          "keys": [
+            [
+              0,
+              0.4
+            ],
+            [
+              0.4,
+              0.2
+            ],
+            [
+              1,
+              0.05
+            ]
+          ]
+        },
+        "break_up": {
+          "after": 0.35,
+          "noise": "angular",
+          "amount": 1,
+          "ease": "out"
+        }
+      },
+      {
+        "id": "debris",
+        "kind": "particles",
+        "during": [
+          "blast",
+          "burn"
+        ],
+        "ramp": "blast",
+        "tag": "debris",
+        "emit": {
+          "mode": "burst",
+          "count": [
+            7,
+            9
+          ],
+          "from": {
+            "area": "circle",
+            "r": 3
+          }
+        },
+        "velocity": {
+          "speed": [
+            1.2,
+            2.0
+          ],
+          "angle": "out"
+        },
+        "gravity": 0.1,
+        "drag": 0.04,
+        "life": [
+          4,
+          6
+        ],
+        "stamp": {
+          "kind": "plus",
+          "size": {
+            "keys": [
+              [
+                0,
+                3
+              ],
+              [
+                0.5,
+                1
+              ]
+            ]
+          }
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              0.9
+            ],
+            [
+              1,
+              0.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "smoke",
+        "kind": "particles",
+        "during": [
+          "burn",
+          "linger"
+        ],
+        "ramp": "soot",
+        "role": "smoke",
+        "emit": {
+          "mode": "stream",
+          "rate": 0.6,
+          "from": {
+            "area": "circle",
+            "r": 5
+          }
+        },
+        "velocity": {
+          "speed": [
+            0.3,
+            0.6
+          ],
+          "angle": "out"
+        },
+        "wind": [
+          0,
+          -0.12
+        ],
+        "life": [
+          6,
+          8
+        ],
+        "stamp": {
+          "kind": "puff",
+          "r": {
+            "keys": [
+              [
+                0,
+                2.5
+              ],
+              [
+                0.3,
+                4.5
+              ],
+              [
+                1,
+                4.5
+              ]
+            ],
+            "ease": "out"
+          },
+          "erode": "crescent",
+          "erode_angle": 135
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              1.0
+            ],
+            [
+              0.5,
+              0.7
+            ],
+            [
+              0.8,
+              0.3
+            ],
+            [
+              1,
+              0.0
+            ]
+          ],
+          "ease": "inout"
+        }
+      }
+    ],
+    "order": [
+      "smoke",
+      "ring",
+      "debris",
+      "core",
+      "flash",
+      "dark"
+    ],
+    "outputs": {
+      "emissive": [
+        "core",
+        "flash"
+      ]
+    }
+  }
+}

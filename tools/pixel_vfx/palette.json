@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "name": "armored-archer-vfx-palette",
+  "generated_by": "tools/pixel_vfx/extract_palette.py",
+  "sprite_dirs": [
+    "assets/sprites/player",
+    "assets/sprites/enemies",
+    "assets/sprites/kenney/enemies"
+  ],
+  "max_colors": 17,
+  "colors": [
+    {
+      "hex": "#8b4513",
+      "rgb": [
+        139,
+        69,
+        19
+      ],
+      "role": "smoke_dark",
+      "source_sprite": "assets/sprites/player/attack_down_0.png",
+      "pixel": [
+        22,
+        8
+      ],
+      "hsl": [
+        25.0,
+        75.9,
+        31.0
+      ]
+    },
+    {
+      "hex": "#ff9800",
+      "rgb": [
+        255,
+        152,
+        0
+      ],
+      "role": "fire_core",
+      "source_sprite": "assets/sprites/player/hit_down_0.png",
+      "pixel": [
+        9,
+        12
+      ],
+      "hsl": [
+        35.8,
+        100.0,
+        50.0
+      ]
+    },
+    {
+      "hex": "#ffac14",
+      "rgb": [
+        255,
+        172,
+        20
+      ],
+      "role": "fire_mid",
+      "source_sprite": "assets/sprites/player/hit_down_0.png",
+      "pixel": [
+        11,
+        0
+      ],
+      "hsl": [
+        38.8,
+        100.0,
+        53.9
+      ]
+    },
+    {
+      "hex": "#ffeb3b",
+      "rgb": [
+        255,
+        235,
+        59
+      ],
+      "role": "spark_yellow",
+      "source_sprite": "assets/sprites/player/bow_draw_down_0.png",
+      "pixel": [
+        9,
+        12
+      ],
+      "hsl": [
+        53.9,
+        100.0,
+        61.6
+      ]
+    },
+    {
+      "hex": "#ffff4f",
+      "rgb": [
+        255,
+        255,
+        79
+      ],
+      "role": "spark_white",
+      "source_sprite": "assets/sprites/player/bow_draw_down_0.png",
+      "pixel": [
+        11,
+        0
+      ],
+      "hsl": [
+        60.0,
+        100.0,
+        65.5
+      ]
+    },
+    {
+      "hex": "#ffffff",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "role": "white",
+      "source_sprite": "assets/sprites/enemies/brute_idle_down_0.png",
+      "pixel": [
+        16,
+        3
+      ],
+      "hsl": [
+        0.0,
+        0.0,
+        100.0
+      ]
+    },
+    {
+      "hex": "#228b22",
+      "rgb": [
+        34,
+        139,
+        34
+      ],
+      "role": "poison_dark",
+      "source_sprite": "assets/sprites/player/attack_down_0.png",
+      "pixel": [
+        12,
+        8
+      ],
+      "hsl": [
+        120.0,
+        60.7,
+        33.9
+      ]
+    },
+    {
+      "hex": "#32b432",
+      "rgb": [
+        50,
+        180,
+        50
+      ],
+      "role": "poison_mid",
+      "source_sprite": "assets/sprites/enemies/goblin_idle_down_0.png",
+      "pixel": [
+        12,
+        8
+      ],
+      "hsl": [
+        120.0,
+        56.5,
+        45.1
+      ]
+    },
+    {
+      "hex": "#616bba",
+      "rgb": [
+        97,
+        107,
+        186
+      ],
+      "role": "frost_deep",
+      "source_sprite": "assets/sprites/kenney/enemies/tile_0012.png",
+      "pixel": [
+        7,
+        19
+      ],
+      "hsl": [
+        233.3,
+        39.2,
+        55.5
+      ]
+    },
+    {
+      "hex": "#778fdb",
+      "rgb": [
+        119,
+        143,
+        219
+      ],
+      "role": "frost_blue",
+      "source_sprite": "assets/sprites/kenney/enemies/tile_0012.png",
+      "pixel": [
+        7,
+        10
+      ],
+      "hsl": [
+        225.6,
+        58.1,
+        66.3
+      ]
+    },
+    {
+      "hex": "#bbe9ec",
+      "rgb": [
+        187,
+        233,
+        236
+      ],
+      "role": "frost_pale",
+      "source_sprite": "assets/sprites/kenney/enemies/roguelikeChar_magenta.png",
+      "pixel": [
+        784,
+        105
+      ],
+      "hsl": [
+        183.7,
+        56.3,
+        82.9
+      ]
+    },
+    {
+      "hex": "#37aaa5",
+      "rgb": [
+        55,
+        170,
+        165
+      ],
+      "role": "teal",
+      "source_sprite": "assets/sprites/kenney/enemies/roguelikeChar_magenta.png",
+      "pixel": [
+        188,
+        7
+      ],
+      "hsl": [
+        177.4,
+        51.1,
+        44.1
+      ]
+    },
+    {
+      "hex": "#9c27b0",
+      "rgb": [
+        156,
+        39,
+        176
+      ],
+      "role": "arc_purple",
+      "source_sprite": "assets/sprites/player/death_down_0.png",
+      "pixel": [
+        9,
+        12
+      ],
+      "hsl": [
+        291.2,
+        63.7,
+        42.2
+      ]
+    },
+    {
+      "hex": "#ba45ce",
+      "rgb": [
+        186,
+        69,
+        206
+      ],
+      "role": "arc_magenta",
+      "source_sprite": "assets/sprites/player/death_down_2.png",
+      "pixel": [
+        11,
+        0
+      ],
+      "hsl": [
+        291.2,
+        58.3,
+        53.9
+      ]
+    },
+    {
+      "hex": "#ffc896",
+      "rgb": [
+        255,
+        200,
+        150
+      ],
+      "role": "warm_light",
+      "source_sprite": "assets/sprites/player/attack_down_0.png",
+      "pixel": [
+        16,
+        3
+      ],
+      "hsl": [
+        28.6,
+        100.0,
+        79.4
+      ]
+    },
+    {
+      "hex": "#ffc864",
+      "rgb": [
+        255,
+        200,
+        100
+      ],
+      "role": "warm_dust",
+      "source_sprite": "assets/sprites/enemies/goblin_idle_down_0.png",
+      "pixel": [
+        16,
+        4
+      ],
+      "hsl": [
+        38.7,
+        100.0,
+        69.6
+      ]
+    },
+    {
+      "hex": "#47324b",
+      "rgb": [
+        71,
+        50,
+        75
+      ],
+      "role": "soot_base",
+      "source_sprite": "assets/sprites/kenney/enemies/tile_0000.png",
+      "pixel": [
+        16,
+        12
+      ],
+      "hsl": [
+        290.4,
+        20.0,
+        24.5
+      ]
+    },
+    {
+      "hex": "#231925",
+      "rgb": [
+        35,
+        25,
+        37
+      ],
+      "role": "soot_deep",
+      "derived_from": "#47324b",
+      "source_sprite": "assets/sprites/kenney/enemies/tile_0000.png",
+      "pixel": [
+        16,
+        12
+      ],
+      "hsl": [
+        290.0,
+        19.4,
+        12.2
+      ],
+      "note": "50% sRGB darkening of the game's own darkest sprite colour"
+    }
+  ],
+  "ramps": {
+    "spark": [
+      "#8b4513",
+      "#ff9800",
+      "#ffac14",
+      "#ffeb3b",
+      "#ffff4f"
+    ],
+    "blast": [
+      "#231925",
+      "#8b4513",
+      "#ff9800",
+      "#ffac14",
+      "#ffeb3b",
+      "#ffffff"
+    ],
+    "ember": [
+      "#231925",
+      "#8b4513",
+      "#ff9800",
+      "#ffac14",
+      "#ffeb3b"
+    ],
+    "poison": [
+      "#231925",
+      "#8b4513",
+      "#228b22",
+      "#32b432",
+      "#ffeb3b"
+    ],
+    "frost": [
+      "#231925",
+      "#616bba",
+      "#778fdb",
+      "#bbe9ec",
+      "#ffffff"
+    ],
+    "shield": [
+      "#616bba",
+      "#37aaa5",
+      "#bbe9ec",
+      "#ffffff"
+    ],
+    "heal": [
+      "#228b22",
+      "#32b432",
+      "#ffeb3b",
+      "#ffff4f"
+    ],
+    "levelup": [
+      "#9c27b0",
+      "#ba45ce",
+      "#ffeb3b",
+      "#ffff4f"
+    ],
+    "soot": [
+      "#231925",
+      "#8b4513"
+    ],
+    "smoke": [
+      "#8b4513",
+      "#ffc896"
+    ],
+    "dust": [
+      "#8b4513",
+      "#ffc864"
+    ]
+  }
+}

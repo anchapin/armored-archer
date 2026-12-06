@@ -1,0 +1,223 @@
+{
+  "name": "arrow_hit_spark",
+  "route": "spritefx",
+  "tool": {
+    "name": "spritefx",
+    "repo": "https://github.com/HoangLong256/spritefx",
+    "license": "MIT",
+    "note": "example specs adapted at authoring time; no engine code vendored"
+  },
+  "seed": 7,
+  "fps": 18,
+  "frames": 9,
+  "canvas": [
+    32,
+    32
+  ],
+  "loop": false,
+  "impact_frame": 1,
+  "pivot": [
+    16,
+    16
+  ],
+  "palette": [
+    "#8b4513",
+    "#ff9800",
+    "#ffac14",
+    "#ffeb3b",
+    "#ffff4f",
+    "#ffffff",
+    "#228b22",
+    "#32b432",
+    "#616bba",
+    "#778fdb",
+    "#bbe9ec",
+    "#37aaa5",
+    "#9c27b0",
+    "#ba45ce",
+    "#ffc896",
+    "#ffc864",
+    "#47324b",
+    "#231925"
+  ],
+  "ramps": {
+    "spark": [
+      "#8b4513",
+      "#ff9800",
+      "#ffac14",
+      "#ffeb3b",
+      "#ffff4f"
+    ]
+  },
+  "spec": {
+    "name": "arrow_hit_spark",
+    "type": "sparkle",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor": "center",
+    "fps": 18,
+    "seed": 7,
+    "ramps": {
+      "spark": {
+        "colors": [
+          "#8b4513",
+          "#ff9800",
+          "#ffac14",
+          "#ffeb3b",
+          "#ffff4f"
+        ]
+      }
+    },
+    "phases": [
+      {
+        "name": "flash",
+        "ticks": 1,
+        "fast": true,
+        "events": [
+          "hit"
+        ]
+      },
+      {
+        "name": "burst",
+        "ticks": 3
+      },
+      {
+        "name": "fade",
+        "ticks": 5
+      }
+    ],
+    "layers": [
+      {
+        "id": "star",
+        "kind": "shape",
+        "during": [
+          "flash",
+          "burst",
+          "fade"
+        ],
+        "ramp": "spark",
+        "role": "flash",
+        "shape": {
+          "sdf": "star",
+          "points": 4,
+          "r": {
+            "keys": [
+              [
+                0,
+                7
+              ],
+              [
+                0.2,
+                9
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "ease": "out"
+          },
+          "inner": 0.3,
+          "rotate": 45
+        },
+        "value_mode": "radial",
+        "value": {
+          "keys": [
+            [
+              0,
+              1.15
+            ],
+            [
+              0.3,
+              0.95
+            ],
+            [
+              1,
+              0.0
+            ]
+          ],
+          "ease": "out"
+        },
+        "break_up": {
+          "after": 0.45,
+          "noise": "angular",
+          "amount": 1
+        },
+        "edge": 0.0
+      },
+      {
+        "id": "streaks",
+        "kind": "particles",
+        "during": [
+          "flash",
+          "burst",
+          "fade"
+        ],
+        "ramp": "spark",
+        "tag": "debris",
+        "emit": {
+          "mode": "burst",
+          "count": [
+            6,
+            7
+          ],
+          "from": {
+            "area": "circle",
+            "r": 1.5
+          }
+        },
+        "velocity": {
+          "speed": [
+            1.6,
+            2.6
+          ],
+          "angle": "out"
+        },
+        "drag": 0.18,
+        "life": [
+          4,
+          6
+        ],
+        "stamp": {
+          "kind": "streak",
+          "size": {
+            "keys": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              0.78
+            ],
+            [
+              1,
+              0.0
+            ]
+          ],
+          "ease": "in"
+        }
+      }
+    ],
+    "order": [
+      "streaks",
+      "star"
+    ],
+    "outputs": {
+      "emissive": [
+        "star"
+      ]
+    }
+  }
+}

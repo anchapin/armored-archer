@@ -1,0 +1,682 @@
+{
+  "name": "heal_sparkle",
+  "route": "spritefx",
+  "tool": {
+    "name": "spritefx",
+    "repo": "https://github.com/HoangLong256/spritefx",
+    "license": "MIT",
+    "note": "example specs adapted at authoring time; no engine code vendored"
+  },
+  "seed": 21,
+  "fps": 15,
+  "frames": 20,
+  "canvas": [
+    32,
+    32
+  ],
+  "loop": false,
+  "impact_frame": 4,
+  "pivot": [
+    16,
+    16
+  ],
+  "palette": [
+    "#8b4513",
+    "#ff9800",
+    "#ffac14",
+    "#ffeb3b",
+    "#ffff4f",
+    "#ffffff",
+    "#228b22",
+    "#32b432",
+    "#616bba",
+    "#778fdb",
+    "#bbe9ec",
+    "#37aaa5",
+    "#9c27b0",
+    "#ba45ce",
+    "#ffc896",
+    "#ffc864",
+    "#47324b",
+    "#231925"
+  ],
+  "ramps": {
+    "holy": [
+      "#228b22",
+      "#32b432",
+      "#ffeb3b",
+      "#ffff4f"
+    ],
+    "rose": [
+      "#228b22",
+      "#32b432",
+      "#ffeb3b",
+      "#ffff4f"
+    ]
+  },
+  "spec": {
+    "name": "heal_sparkle",
+    "type": "heal",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor": "center",
+    "fps": 15,
+    "seed": 21,
+    "outline": "#231925",
+    "ramps": {
+      "holy": {
+        "colors": [
+          "#228b22",
+          "#32b432",
+          "#ffeb3b",
+          "#ffff4f"
+        ]
+      },
+      "rose": {
+        "colors": [
+          "#228b22",
+          "#32b432",
+          "#ffeb3b",
+          "#ffff4f"
+        ]
+      }
+    },
+    "phases": [
+      {
+        "name": "gather",
+        "ticks": 2
+      },
+      {
+        "name": "bloom",
+        "ticks": 1,
+        "fast": true
+      },
+      {
+        "name": "drop",
+        "ticks": 1,
+        "fast": true
+      },
+      {
+        "name": "land",
+        "ticks": 1,
+        "fast": true,
+        "events": [
+          "heal"
+        ]
+      },
+      {
+        "name": "rise",
+        "ticks": 8
+      },
+      {
+        "name": "fade",
+        "ticks": 7
+      }
+    ],
+    "layers": [
+      {
+        "id": "gather",
+        "kind": "particles",
+        "during": [
+          "gather"
+        ],
+        "ramp": "rose",
+        "tag": "sparkle",
+        "emit": {
+          "mode": "stream",
+          "rate": {
+            "keys": [
+              [
+                0,
+                1.8
+              ],
+              [
+                0.6,
+                1.8
+              ],
+              [
+                0.8,
+                0
+              ]
+            ]
+          },
+          "from": {
+            "area": "ring",
+            "at": [
+              0,
+              -12.0
+            ],
+            "r": 7
+          }
+        },
+        "velocity": {
+          "speed": -1.0,
+          "angle": "out"
+        },
+        "life": [
+          3,
+          5
+        ],
+        "stamp": {
+          "kind": "disc",
+          "r": {
+            "keys": [
+              [
+                0,
+                1.0
+              ],
+              [
+                1,
+                1.4
+              ]
+            ]
+          }
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              0.7
+            ],
+            [
+              1,
+              1.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "glow",
+        "kind": "shape",
+        "during": [
+          "bloom",
+          "drop"
+        ],
+        "ramp": "rose",
+        "at": [
+          0,
+          {
+            "keys": [
+              [
+                0,
+                -12.0
+              ],
+              [
+                0.4,
+                -12.0
+              ],
+              [
+                1,
+                -3
+              ]
+            ],
+            "ease": "in"
+          }
+        ],
+        "shape": {
+          "sdf": "circle",
+          "r": {
+            "keys": [
+              [
+                0,
+                3
+              ],
+              [
+                0.2,
+                5
+              ],
+              [
+                0.5,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        "value_mode": "radial",
+        "edge": 0.4,
+        "value": 0.95
+      },
+      {
+        "id": "pulse",
+        "kind": "shape",
+        "during": [
+          "bloom",
+          "drop"
+        ],
+        "ramp": "holy",
+        "role": "flash",
+        "tag": "sparkle",
+        "at": [
+          0,
+          {
+            "keys": [
+              [
+                0,
+                -12.0
+              ],
+              [
+                0.4,
+                -12.0
+              ],
+              [
+                1,
+                -3
+              ]
+            ],
+            "ease": "in"
+          }
+        ],
+        "shape": {
+          "sdf": "star",
+          "points": 4,
+          "inner": 0.32,
+          "r": {
+            "keys": [
+              [
+                0,
+                4
+              ],
+              [
+                0.2,
+                7
+              ],
+              [
+                0.5,
+                5
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          }
+        },
+        "value_mode": "radial",
+        "edge": 0.35,
+        "value": 1.25
+      },
+      {
+        "id": "ground",
+        "kind": "shape",
+        "during": [
+          "land",
+          "rise",
+          "fade"
+        ],
+        "ramp": "holy",
+        "at": [
+          0,
+          -2
+        ],
+        "shape": {
+          "sdf": "ripple",
+          "rx": {
+            "keys": [
+              [
+                0,
+                3
+              ],
+              [
+                0.07,
+                12
+              ],
+              [
+                1,
+                14
+              ]
+            ],
+            "ease": "out"
+          },
+          "ry": {
+            "keys": [
+              [
+                0,
+                1.4
+              ],
+              [
+                0.07,
+                4.56
+              ],
+              [
+                1,
+                5.32
+              ]
+            ],
+            "ease": "out"
+          },
+          "near": {
+            "keys": [
+              [
+                0,
+                2.1
+              ],
+              [
+                0.1,
+                2.0
+              ],
+              [
+                0.3,
+                1.1
+              ],
+              [
+                1,
+                0.7
+              ]
+            ]
+          },
+          "far": {
+            "keys": [
+              [
+                0,
+                0.9
+              ],
+              [
+                0.3,
+                0.6
+              ],
+              [
+                1,
+                0.5
+              ]
+            ]
+          }
+        },
+        "value_mode": "near",
+        "edge": 0.3,
+        "value": {
+          "keys": [
+            [
+              0,
+              1.15
+            ],
+            [
+              0.15,
+              0.95
+            ],
+            [
+              1,
+              0.5
+            ]
+          ]
+        },
+        "break_up": {
+          "after": 0.3,
+          "noise": "angular",
+          "scale": 12,
+          "bias": 0.3,
+          "ease": "linear"
+        }
+      },
+      {
+        "id": "crosses",
+        "kind": "particles",
+        "during": [
+          "rise",
+          "fade"
+        ],
+        "ramp": "holy",
+        "tag": "sparkle",
+        "mirror": "x",
+        "emit": {
+          "mode": "stream",
+          "rate": {
+            "keys": [
+              [
+                0,
+                0
+              ],
+              [
+                0.06,
+                0.32
+              ],
+              [
+                0.35,
+                0.25
+              ],
+              [
+                0.42,
+                0
+              ]
+            ],
+            "ease": "inout"
+          },
+          "from": {
+            "area": "rect",
+            "at": [
+              8,
+              -3
+            ],
+            "size": [
+              5,
+              3
+            ]
+          }
+        },
+        "velocity": {
+          "speed": [
+            0.6,
+            0.95
+          ],
+          "angle": 270,
+          "spread": 5
+        },
+        "drag": 0.03,
+        "life": [
+          3,
+          5
+        ],
+        "stamp": {
+          "kind": "plus",
+          "size": {
+            "keys": [
+              [
+                0,
+                1
+              ],
+              [
+                0.15,
+                4
+              ],
+              [
+                0.7,
+                3
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.5,
+              0.7
+            ],
+            [
+              1,
+              0.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "rose_sparks",
+        "kind": "particles",
+        "during": [
+          "rise",
+          "fade"
+        ],
+        "ramp": "rose",
+        "tag": "sparkle",
+        "emit": {
+          "mode": "stream",
+          "rate": {
+            "keys": [
+              [
+                0,
+                0.5
+              ],
+              [
+                0.4,
+                0.4
+              ],
+              [
+                0.5,
+                0
+              ]
+            ],
+            "ease": "inout"
+          },
+          "from": {
+            "area": "rect",
+            "at": [
+              0,
+              -4
+            ],
+            "size": [
+              22,
+              4
+            ]
+          }
+        },
+        "velocity": {
+          "speed": [
+            0.35,
+            0.7
+          ],
+          "angle": 270,
+          "spread": 15
+        },
+        "life": [
+          3,
+          5
+        ],
+        "stamp": {
+          "kind": "dot",
+          "size": {
+            "keys": [
+              [
+                0,
+                2
+              ],
+              [
+                0.5,
+                1
+              ]
+            ]
+          }
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              0.85
+            ],
+            [
+              1,
+              0.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "streaks",
+        "kind": "particles",
+        "during": [
+          "rise"
+        ],
+        "ramp": "holy",
+        "tag": "sparkle",
+        "emit": {
+          "mode": "burst",
+          "count": [
+            5,
+            6
+          ],
+          "from": {
+            "area": "rect",
+            "at": [
+              0,
+              -3
+            ],
+            "size": [
+              18,
+              3
+            ]
+          }
+        },
+        "velocity": {
+          "speed": [
+            1.0,
+            1.6
+          ],
+          "angle": 270,
+          "spread": 4
+        },
+        "drag": 0.06,
+        "life": [
+          3,
+          5
+        ],
+        "stamp": {
+          "kind": "streak",
+          "size": {
+            "keys": [
+              [
+                0,
+                4
+              ],
+              [
+                0.6,
+                3
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              1.1
+            ],
+            [
+              1,
+              0.0
+            ]
+          ]
+        }
+      }
+    ],
+    "order": [
+      "ground",
+      "rose_sparks",
+      "streaks",
+      "crosses",
+      "gather",
+      "glow",
+      "pulse"
+    ],
+    "outputs": {
+      "emissive": [
+        "pulse",
+        "ground"
+      ]
+    }
+  }
+}

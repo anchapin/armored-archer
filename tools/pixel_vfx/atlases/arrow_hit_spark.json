@@ -1,0 +1,110 @@
+{
+  "name": "arrow_hit_spark",
+  "image": "res://assets/sprites/vfx/arrow_hit_spark.png",
+  "sheet": "arrow_hit_spark.png",
+  "frame_size": [
+    32,
+    32
+  ],
+  "fps": 18,
+  "loop": false,
+  "impact_frame": 1,
+  "pivot": [
+    16,
+    16
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 1,
+      "x": 32,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 2,
+      "x": 64,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 3,
+      "x": 96,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 4,
+      "x": 128,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 5,
+      "x": 160,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 6,
+      "x": 192,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 7,
+      "x": 224,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 8,
+      "x": 256,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    }
+  ],
+  "palette": [
+    "#8b4513",
+    "#ff9800",
+    "#ffac14",
+    "#ffeb3b",
+    "#ffff4f",
+    "#ffffff",
+    "#228b22",
+    "#32b432",
+    "#616bba",
+    "#778fdb",
+    "#bbe9ec",
+    "#37aaa5",
+    "#9c27b0",
+    "#ba45ce",
+    "#ffc896",
+    "#ffc864"
+  ],
+  "recipe": "res://tools/pixel_vfx/recipes/arrow_hit_spark.json",
+  "route": "spritefx",
+  "seed": 7,
+  "render_seconds": 0.858,
+  "palette_lock": "pass",
+  "quantized_pixels": 286,
+  "colors_used": [
+    "#61166b",
+    "#baa445",
+    "#fff998"
+  ]
+}
