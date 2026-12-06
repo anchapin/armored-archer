@@ -1,0 +1,372 @@
+{
+  "name": "level_up_burst",
+  "route": "spritefx",
+  "tool": {
+    "name": "spritefx",
+    "repo": "https://github.com/HoangLong256/spritefx",
+    "license": "MIT",
+    "note": "example specs adapted at authoring time; no engine code vendored"
+  },
+  "seed": 11,
+  "fps": 15,
+  "frames": 18,
+  "canvas": [
+    48,
+    48
+  ],
+  "loop": false,
+  "impact_frame": 5,
+  "pivot": [
+    24,
+    24
+  ],
+  "palette": [
+    "#8b4513",
+    "#ff9800",
+    "#ffac14",
+    "#ffeb3b",
+    "#ffff4f",
+    "#ffffff",
+    "#228b22",
+    "#32b432",
+    "#616bba",
+    "#778fdb",
+    "#bbe9ec",
+    "#37aaa5",
+    "#9c27b0",
+    "#ba45ce",
+    "#ffc896",
+    "#ffc864",
+    "#47324b",
+    "#231925"
+  ],
+  "ramps": {
+    "arcane": [
+      "#9c27b0",
+      "#ba45ce",
+      "#ffeb3b",
+      "#ffff4f"
+    ],
+    "gold": [
+      "#9c27b0",
+      "#ba45ce",
+      "#ffeb3b",
+      "#ffff4f"
+    ]
+  },
+  "spec": {
+    "name": "level_up_burst",
+    "type": "buff",
+    "canvas": [
+      48,
+      48
+    ],
+    "anchor": "center",
+    "fps": 15,
+    "seed": 11,
+    "outline": "#231925",
+    "ramps": {
+      "arcane": {
+        "colors": [
+          "#9c27b0",
+          "#ba45ce",
+          "#ffeb3b",
+          "#ffff4f"
+        ]
+      },
+      "gold": {
+        "colors": [
+          "#9c27b0",
+          "#ba45ce",
+          "#ffeb3b",
+          "#ffff4f"
+        ]
+      }
+    },
+    "phases": [
+      {
+        "name": "draw",
+        "ticks": 3
+      },
+      {
+        "name": "channel",
+        "ticks": 2
+      },
+      {
+        "name": "burst",
+        "ticks": 2,
+        "fast": true,
+        "events": [
+          "levelup"
+        ]
+      },
+      {
+        "name": "release",
+        "ticks": 11
+      }
+    ],
+    "layers": [
+      {
+        "id": "circle",
+        "kind": "shape",
+        "during": [
+          "draw",
+          "channel",
+          "burst",
+          "release"
+        ],
+        "ramp": "arcane",
+        "at": [
+          0,
+          8
+        ],
+        "min_cluster": 2,
+        "shape": {
+          "sdf": "ring",
+          "squash": 0.38,
+          "r": {
+            "keys": [
+              [
+                0,
+                5
+              ],
+              [
+                0.6,
+                14
+              ],
+              [
+                1,
+                20
+              ]
+            ],
+            "ease": "in"
+          },
+          "width": 2
+        },
+        "value": {
+          "keys": [
+            [
+              0,
+              1.0
+            ],
+            [
+              1,
+              0.4
+            ]
+          ]
+        },
+        "break_up": {
+          "after": 0.7,
+          "noise": "angular",
+          "scale": 10,
+          "bias": 0.3,
+          "amount": 1.0,
+          "ease": "linear"
+        }
+      },
+      {
+        "id": "runes",
+        "kind": "shape",
+        "during": [
+          "channel",
+          "burst"
+        ],
+        "ramp": "gold",
+        "role": "flash",
+        "min_cluster": 2,
+        "at": [
+          0,
+          {
+            "keys": [
+              [
+                0,
+                -2
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "ease": "out"
+          }
+        ],
+        "shape": {
+          "sdf": "star",
+          "points": 4,
+          "inner": 0.3,
+          "r": {
+            "keys": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                12
+              ]
+            ],
+            "ease": "out"
+          }
+        },
+        "value": {
+          "keys": [
+            [
+              0,
+              0.3
+            ],
+            [
+              0.5,
+              1.2
+            ],
+            [
+              1,
+              1.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sparks",
+        "kind": "particles",
+        "during": [
+          "channel",
+          "burst",
+          "release"
+        ],
+        "ramp": "gold",
+        "tag": "sparkle",
+        "emit": {
+          "mode": "stream",
+          "rate": {
+            "keys": [
+              [
+                0,
+                0.6
+              ],
+              [
+                0.8,
+                0.6
+              ],
+              [
+                0.9,
+                0
+              ]
+            ]
+          },
+          "from": {
+            "area": "circle",
+            "r": 10
+          }
+        },
+        "velocity": {
+          "speed": [
+            0.6,
+            1.2
+          ],
+          "angle": 270,
+          "spread": 40
+        },
+        "life": [
+          4,
+          6
+        ],
+        "stamp": {
+          "kind": "star",
+          "size": {
+            "keys": [
+              [
+                0,
+                1
+              ],
+              [
+                0.4,
+                3
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              1.0
+            ],
+            [
+              1,
+              0.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "flare",
+        "kind": "shape",
+        "during": [
+          "burst",
+          "release"
+        ],
+        "ramp": "arcane",
+        "role": "flash",
+        "outline": "dark",
+        "min_cluster": 2,
+        "shape": {
+          "sdf": "circle",
+          "r": {
+            "keys": [
+              [
+                0,
+                4
+              ],
+              [
+                0.08,
+                16
+              ],
+              [
+                1,
+                18
+              ]
+            ],
+            "ease": "out"
+          }
+        },
+        "value": {
+          "keys": [
+            [
+              0,
+              1.3
+            ],
+            [
+              0.5,
+              0.8
+            ],
+            [
+              1,
+              0.0
+            ]
+          ]
+        },
+        "break_up": {
+          "after": 0.35,
+          "noise": "angular",
+          "amount": 1
+        }
+      }
+    ],
+    "order": [
+      "circle",
+      "sparks",
+      "runes",
+      "flare"
+    ],
+    "outputs": {
+      "emissive": [
+        "runes",
+        "flare"
+      ]
+    }
+  }
+}

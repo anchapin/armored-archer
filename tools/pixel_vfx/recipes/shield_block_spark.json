@@ -1,0 +1,229 @@
+{
+  "name": "shield_block_spark",
+  "route": "spritefx",
+  "tool": {
+    "name": "spritefx",
+    "repo": "https://github.com/HoangLong256/spritefx",
+    "license": "MIT",
+    "note": "example specs adapted at authoring time; no engine code vendored"
+  },
+  "seed": 13,
+  "fps": 18,
+  "frames": 9,
+  "canvas": [
+    32,
+    32
+  ],
+  "loop": false,
+  "impact_frame": 1,
+  "pivot": [
+    16,
+    16
+  ],
+  "palette": [
+    "#8b4513",
+    "#ff9800",
+    "#ffac14",
+    "#ffeb3b",
+    "#ffff4f",
+    "#ffffff",
+    "#228b22",
+    "#32b432",
+    "#616bba",
+    "#778fdb",
+    "#bbe9ec",
+    "#37aaa5",
+    "#9c27b0",
+    "#ba45ce",
+    "#ffc896",
+    "#ffc864",
+    "#47324b",
+    "#231925"
+  ],
+  "ramps": {
+    "shield": [
+      "#616bba",
+      "#37aaa5",
+      "#bbe9ec",
+      "#ffffff"
+    ]
+  },
+  "spec": {
+    "name": "shield_block_spark",
+    "type": "sparkle",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor": "center",
+    "fps": 18,
+    "seed": 13,
+    "outline": "#231925",
+    "ramps": {
+      "shield": {
+        "colors": [
+          "#616bba",
+          "#37aaa5",
+          "#bbe9ec",
+          "#ffffff"
+        ]
+      }
+    },
+    "phases": [
+      {
+        "name": "flash",
+        "ticks": 1,
+        "fast": true,
+        "events": [
+          "hit"
+        ]
+      },
+      {
+        "name": "burst",
+        "ticks": 3
+      },
+      {
+        "name": "fade",
+        "ticks": 5
+      }
+    ],
+    "layers": [
+      {
+        "id": "plate",
+        "kind": "shape",
+        "during": [
+          "flash",
+          "burst",
+          "fade"
+        ],
+        "ramp": "shield",
+        "role": "flash",
+        "outline": "dark",
+        "shape": {
+          "sdf": "polygon",
+          "points": [
+            [
+              0,
+              -8
+            ],
+            [
+              7,
+              -4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              -7,
+              4
+            ],
+            [
+              -7,
+              -4
+            ]
+          ],
+          "rotate": 30
+        },
+        "value": {
+          "keys": [
+            [
+              0,
+              1.0
+            ],
+            [
+              0.35,
+              0.7
+            ],
+            [
+              1,
+              0.0
+            ]
+          ],
+          "ease": "out"
+        },
+        "break_up": {
+          "after": 0.45,
+          "noise": "angular",
+          "amount": 1,
+          "ease": "out"
+        }
+      },
+      {
+        "id": "shards",
+        "kind": "particles",
+        "during": [
+          "flash",
+          "burst",
+          "fade"
+        ],
+        "ramp": "shield",
+        "tag": "debris",
+        "emit": {
+          "mode": "burst",
+          "count": [
+            6,
+            7
+          ],
+          "from": {
+            "area": "circle",
+            "r": 3
+          }
+        },
+        "velocity": {
+          "speed": [
+            1.0,
+            1.8
+          ],
+          "angle": "out"
+        },
+        "drag": 0.14,
+        "life": [
+          3,
+          5
+        ],
+        "stamp": {
+          "kind": "streak",
+          "size": {
+            "keys": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              0.8
+            ],
+            [
+              1,
+              0.0
+            ]
+          ],
+          "ease": "in"
+        }
+      }
+    ],
+    "order": [
+      "shards",
+      "plate"
+    ],
+    "outputs": {
+      "emissive": [
+        "plate"
+      ]
+    }
+  }
+}
