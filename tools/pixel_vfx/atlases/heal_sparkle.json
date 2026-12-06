@@ -1,0 +1,207 @@
+{
+  "name": "heal_sparkle",
+  "image": "res://assets/sprites/vfx/heal_sparkle.png",
+  "sheet": "heal_sparkle.png",
+  "frame_size": [
+    32,
+    32
+  ],
+  "fps": 15,
+  "loop": false,
+  "impact_frame": 4,
+  "pivot": [
+    16,
+    16
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 1,
+      "x": 32,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 2,
+      "x": 64,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 3,
+      "x": 96,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 4,
+      "x": 128,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 5,
+      "x": 160,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 6,
+      "x": 192,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 7,
+      "x": 224,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 8,
+      "x": 256,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 9,
+      "x": 288,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 10,
+      "x": 320,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 11,
+      "x": 352,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 12,
+      "x": 384,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 13,
+      "x": 416,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 14,
+      "x": 448,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 15,
+      "x": 480,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 16,
+      "x": 512,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 17,
+      "x": 544,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 18,
+      "x": 576,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "index": 19,
+      "x": 608,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    }
+  ],
+  "palette": [
+    "#8b4513",
+    "#ff9800",
+    "#ffac14",
+    "#ffeb3b",
+    "#ffff4f",
+    "#ffffff",
+    "#228b22",
+    "#32b432",
+    "#616bba",
+    "#778fdb",
+    "#bbe9ec",
+    "#37aaa5",
+    "#9c27b0",
+    "#ba45ce",
+    "#ffc896",
+    "#ffc864",
+    "#47324b",
+    "#231925"
+  ],
+  "recipe": "res://tools/pixel_vfx/recipes/heal_sparkle.json",
+  "route": "pixelfx",
+  "tool": {
+    "name": "pixelfx",
+    "license": "MIT",
+    "source_effect": "holy/heal"
+  },
+  "seed": 21,
+  "render_seconds": 0.115,
+  "palette_lock": "pass",
+  "quantized_pixels": 2903,
+  "colors_used": [
+    "#228b22",
+    "#231925",
+    "#32b432",
+    "#37aaa5",
+    "#47324b",
+    "#616bba",
+    "#778fdb",
+    "#8b4513",
+    "#ba45ce",
+    "#bbe9ec",
+    "#ffac14",
+    "#ffc864",
+    "#ffc896",
+    "#ffeb3b",
+    "#ffff4f",
+    "#ffffff"
+  ]
+}

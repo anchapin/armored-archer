@@ -1,0 +1,429 @@
+{
+  "name": "ember_burst",
+  "route": "spritefx",
+  "tool": {
+    "name": "spritefx",
+    "repo": "https://github.com/HoangLong256/spritefx",
+    "license": "MIT",
+    "note": "example specs adapted at authoring time; no engine code vendored"
+  },
+  "seed": 5,
+  "fps": 15,
+  "frames": 20,
+  "canvas": [
+    48,
+    48
+  ],
+  "loop": false,
+  "impact_frame": 1,
+  "pivot": [
+    24,
+    24
+  ],
+  "palette": [
+    "#8b4513",
+    "#ff9800",
+    "#ffac14",
+    "#ffeb3b",
+    "#ffff4f",
+    "#ffffff",
+    "#228b22",
+    "#32b432",
+    "#616bba",
+    "#778fdb",
+    "#bbe9ec",
+    "#37aaa5",
+    "#9c27b0",
+    "#ba45ce",
+    "#ffc896",
+    "#ffc864",
+    "#47324b",
+    "#231925"
+  ],
+  "ramps": {
+    "hellfire": [
+      "#231925",
+      "#8b4513",
+      "#ff9800",
+      "#ffac14",
+      "#ffeb3b"
+    ],
+    "soot": [
+      "#231925",
+      "#8b4513"
+    ]
+  },
+  "spec": {
+    "name": "ember_burst",
+    "type": "explosion",
+    "canvas": [
+      48,
+      48
+    ],
+    "anchor": "center",
+    "fps": 15,
+    "seed": 5,
+    "outline": "#231925",
+    "ramps": {
+      "hellfire": {
+        "colors": [
+          "#231925",
+          "#8b4513",
+          "#ff9800",
+          "#ffac14",
+          "#ffeb3b"
+        ]
+      },
+      "soot": {
+        "colors": [
+          "#231925",
+          "#8b4513"
+        ]
+      }
+    },
+    "phases": [
+      {
+        "name": "flash",
+        "ticks": 1,
+        "fast": true,
+        "events": [
+          "hit"
+        ]
+      },
+      {
+        "name": "blast",
+        "ticks": 4,
+        "fast": true
+      },
+      {
+        "name": "burn",
+        "ticks": 8
+      },
+      {
+        "name": "linger",
+        "ticks": 7
+      }
+    ],
+    "layers": [
+      {
+        "id": "flash",
+        "kind": "shape",
+        "during": [
+          "flash"
+        ],
+        "ramp": "hellfire",
+        "role": "flash",
+        "value": 1.0,
+        "shape": {
+          "sdf": "star",
+          "points": 6,
+          "r": [
+            6,
+            13
+          ],
+          "rotate": 15
+        }
+      },
+      {
+        "id": "core",
+        "kind": "field",
+        "during": [
+          "blast",
+          "burn"
+        ],
+        "ramp": "hellfire",
+        "role": "fire",
+        "outline": "dark",
+        "flicker": true,
+        "value": {
+          "keys": [
+            [
+              0,
+              1.8
+            ],
+            [
+              0.6,
+              1.25
+            ],
+            [
+              1,
+              0.5
+            ]
+          ],
+          "ease": "in"
+        },
+        "mask": {
+          "sdf": "circle",
+          "r": {
+            "keys": [
+              [
+                0,
+                9
+              ],
+              [
+                0.3,
+                13
+              ],
+              [
+                1,
+                10
+              ]
+            ],
+            "ease": "out"
+          }
+        },
+        "threshold": {
+          "keys": [
+            [
+              0,
+              0.0
+            ],
+            [
+              0.45,
+              0.05
+            ],
+            [
+              1,
+              0.6
+            ]
+          ],
+          "ease": "in"
+        },
+        "noise": {
+          "kind": "worley",
+          "scale": 6,
+          "speed": 0.02,
+          "invert": true
+        },
+        "radial_falloff": 1.0
+      },
+      {
+        "id": "shock",
+        "kind": "shape",
+        "during": [
+          "blast",
+          "burn"
+        ],
+        "ramp": "hellfire",
+        "role": "flash",
+        "shape": {
+          "sdf": "ring",
+          "squash": 0.38,
+          "r": {
+            "keys": [
+              [
+                0,
+                9
+              ],
+              [
+                0.4,
+                16
+              ],
+              [
+                1,
+                20
+              ]
+            ],
+            "ease": "out"
+          },
+          "width": {
+            "keys": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        "value": {
+          "keys": [
+            [
+              0,
+              0.55
+            ],
+            [
+              0.3,
+              0.45
+            ],
+            [
+              1,
+              0.2
+            ]
+          ]
+        },
+        "break_up": {
+          "after": 0.35,
+          "noise": "angular",
+          "scale": 12,
+          "bias": 0.3,
+          "amount": 1.6,
+          "ease": "out"
+        }
+      },
+      {
+        "id": "debris",
+        "kind": "particles",
+        "during": [
+          "blast",
+          "burn"
+        ],
+        "ramp": "hellfire",
+        "tag": "debris",
+        "emit": {
+          "mode": "burst",
+          "count": [
+            8,
+            10
+          ],
+          "from": {
+            "area": "circle",
+            "at": [
+              0,
+              0
+            ],
+            "r": 3
+          }
+        },
+        "velocity": {
+          "speed": [
+            1.4,
+            2.4
+          ],
+          "angle": [
+            200,
+            340
+          ]
+        },
+        "life": [
+          3,
+          5
+        ],
+        "stamp": {
+          "kind": "plus",
+          "size": {
+            "keys": [
+              [
+                0,
+                3
+              ],
+              [
+                0.5,
+                1
+              ]
+            ]
+          }
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              0.7
+            ],
+            [
+              1,
+              0.0
+            ]
+          ]
+        }
+      },
+      {
+        "id": "smoke",
+        "kind": "particles",
+        "during": [
+          "burn",
+          "linger"
+        ],
+        "ramp": "soot",
+        "role": "smoke",
+        "emit": {
+          "mode": "stream",
+          "rate": 0.6,
+          "from": {
+            "area": "circle",
+            "at": [
+              0,
+              0
+            ],
+            "r": 6
+          }
+        },
+        "velocity": {
+          "speed": [
+            0.35,
+            0.6
+          ],
+          "angle": "out"
+        },
+        "wind": [
+          0,
+          -0.1
+        ],
+        "life": [
+          6,
+          8
+        ],
+        "stamp": {
+          "kind": "puff",
+          "r": {
+            "keys": [
+              [
+                0,
+                2.5
+              ],
+              [
+                0.3,
+                5
+              ],
+              [
+                1,
+                5
+              ]
+            ],
+            "ease": "out"
+          },
+          "erode": "crescent",
+          "erode_angle": 135
+        },
+        "value_over_life": {
+          "keys": [
+            [
+              0,
+              1.0
+            ],
+            [
+              0.5,
+              0.7
+            ],
+            [
+              0.8,
+              0.3
+            ],
+            [
+              1,
+              0.0
+            ]
+          ],
+          "ease": "inout"
+        }
+      }
+    ],
+    "order": [
+      "smoke",
+      "shock",
+      "core",
+      "debris",
+      "flash"
+    ],
+    "outputs": {
+      "emissive": [
+        "core",
+        "flash",
+        "shock"
+      ]
+    }
+  }
+}

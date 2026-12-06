@@ -21,6 +21,15 @@ const ARROW_TRAIL_PATH := "res://assets/particles/arrow_trail.tscn"
 const DAMAGE_POPUP_SCENE := "res://scenes/damage_popup.tscn"
 const SCREEN_SHAKE_SCENE := "res://scenes/screen_shake.tscn"
 
+# --- Pixel VFX (issue #1897, Phase 1: pixelfx sprite-sheet effects) ---
+# Additive layer: these sprite effects are spawned on top of the pooled
+# particle VFX below; they do not change any particle behaviour.
+const PIXEL_VFX_EFFECT_SCRIPT := preload("res://scenes/vfx/pixel_vfx_effect.gd")
+const PIXEL_VFX_FRAMES := {
+	"arrow_hit_spark": "res://assets/sprite_frames/pixel_vfx_arrow_hit_spark_frames.tres",
+	"explosion": "res://assets/sprite_frames/pixel_vfx_explosion_frames.tres",
+}
+
 # --- Preloaded Scenes ---
 var _hit_effect: PackedScene
 var _crit_effect: PackedScene
@@ -79,6 +88,9 @@ func _ensure_screen_shake() -> void:
 func play_hit_effect(global_position: Vector2) -> void:
 	"""Play standard hit particle effect (issue #1090: routed through ObjectPool)."""
 	_spawn_pooled_particle("hit", global_position)
+	# Additive pixel-art spark (issue #1897, Phase 1). The pooled particle
+	# above is unchanged; this only layers a sprite on top of it.
+	_spawn_pixel_vfx("arrow_hit_spark", global_position)
 
 
 func play_crit_effect(global_position: Vector2) -> void:
@@ -136,6 +148,8 @@ func play_charge_effect(global_position: Vector2, parent: Node) -> void:
 func play_death_effect(global_position: Vector2) -> void:
 	"""Play death explosion effect for enemy defeat."""
 	_spawn_pooled_particle("death", global_position)
+	# Additive pixel-art explosion (issue #1897, Phase 1).
+	_spawn_pixel_vfx("explosion", global_position)
 	trigger_heavy_shake()
 
 
@@ -246,6 +260,34 @@ func _spawn_pooled_particle(effect_type: String, global_position: Vector2) -> vo
 	for conn in effect.finished.get_connections():
 		effect.finished.disconnect(conn["callable"])
 	effect.finished.connect(func() -> void: _return_pooled_particle(effect_type, effect))
+
+
+## Spawn an additive pixel-art sprite effect (issue #1897, Phase 1).
+##
+## The effect is a plain AnimatedSprite2D that plays the sliced SpriteFrames
+## once and frees itself. It is parented into the live scene like the pooled
+## particles, so it is cleaned up with the scene. Failure to find the frames
+## is a warning, never a crash: combat VFX must keep working without them.
+func _spawn_pixel_vfx(effect_name: String, global_position: Vector2) -> void:
+	var frames_path: String = PIXEL_VFX_FRAMES.get(effect_name, "")
+	if frames_path == "":
+		return
+
+	var current_scene := get_tree().current_scene
+	if current_scene == null:
+		return
+
+	var frames: SpriteFrames = load(frames_path)
+	if frames == null:
+		push_warning("VFXManager: pixel VFX frames missing for '%s'" % effect_name)
+		return
+
+	var effect: AnimatedSprite2D = PIXEL_VFX_EFFECT_SCRIPT.new()
+	effect.name = "PixelVFX_%s" % effect_name
+	effect.sprite_frames = frames
+	effect.z_index = 5
+	current_scene.add_child(effect)
+	effect.global_position = global_position
 
 
 ## Return a particle to its matching ObjectPool, reparenting it back under
