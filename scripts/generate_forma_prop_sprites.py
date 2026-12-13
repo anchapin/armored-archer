@@ -126,7 +126,7 @@ def write_tres(atlas_name, props):
     lines.append("")
     lines.append(f'[ext_resource type="Texture2D" id="1" path="{RES_PREFIX}/{atlas_name}"]')
     lines.append("")
-    for i, name in enumerate(props):
+    for i, _name in enumerate(props):
         lines.append(f'[sub_resource type="AtlasTexture" id="AtlasTexture_{i}"]')
         lines.append('atlas = ExtResource("1")')
         lines.append(f"region = Rect2({32 * i}, 0, 32, 32)")
