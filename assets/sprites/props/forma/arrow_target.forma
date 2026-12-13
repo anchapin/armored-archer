@@ -1,0 +1,5 @@
+ring = torus(0.33, 0.14)
+boss = sphere(0.15) | scale(1, 1, 0.45)
+stand = box(0.14, 0.14, 0.5, at=(0, 0, -0.68)) | add(box(0.5, 0.3, 0.08, at=(0, 0, -0.9)))
+arrow_target = ring | add(boss) | add(stand)
+  | mat("target_red", color=(0.68, 0.2, 0.16), metallic=0.0, roughness=0.7)

@@ -1,0 +1,204 @@
+{
+ "characterId": "forma-phase2-props",
+ "engine": "forma-phase2",
+ "source": "Forma studio renders (pinned MIT commit 159c078), recipe C shrink: key >225, ISO label region blanked, 128px fit, 32px adaptive palette 20 colours, 1px warm near-black outline (26,18,14)",
+ "cell": {
+  "width": 32,
+  "height": 32,
+  "shape": "square",
+  "size": 32
+ },
+ "frame_layout": {
+  "sheetWidth": 320,
+  "sheetHeight": 32,
+  "cellWidth": 32,
+  "cellHeight": 32,
+  "rows": {
+   "props": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "x": 32,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "x": 64,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "x": 96,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "x": 128,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "x": 160,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "x": 192,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "x": 224,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "x": 256,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    },
+    {
+     "x": 288,
+     "y": 0,
+     "w": 32,
+     "h": 32
+    }
+   ]
+  }
+ },
+ "frames": {
+  "treasure_chest": {
+   "index": 0,
+   "file": "treasure_chest_32.png",
+   "nontransparent_pixels": 413,
+   "bbox32": [
+    4,
+    5,
+    27,
+    28
+   ],
+   "iso_label_region_clear": true
+  },
+  "shield": {
+   "index": 1,
+   "file": "shield_32.png",
+   "nontransparent_pixels": 245,
+   "bbox32": [
+    8,
+    3,
+    24,
+    24
+   ],
+   "iso_label_region_clear": true
+  },
+  "anvil": {
+   "index": 2,
+   "file": "anvil_32.png",
+   "nontransparent_pixels": 205,
+   "bbox32": [
+    5,
+    6,
+    24,
+    22
+   ],
+   "iso_label_region_clear": true
+  },
+  "barrel": {
+   "index": 3,
+   "file": "barrel_32.png",
+   "nontransparent_pixels": 322,
+   "bbox32": [
+    8,
+    4,
+    23,
+    27
+   ],
+   "iso_label_region_clear": true
+  },
+  "potion_bottle": {
+   "index": 4,
+   "file": "potion_bottle_32.png",
+   "nontransparent_pixels": 247,
+   "bbox32": [
+    9,
+    5,
+    23,
+    27
+   ],
+   "iso_label_region_clear": true
+  },
+  "quiver": {
+   "index": 5,
+   "file": "quiver_32.png",
+   "nontransparent_pixels": 160,
+   "bbox32": [
+    11,
+    6,
+    20,
+    28
+   ],
+   "iso_label_region_clear": true
+  },
+  "campfire_ring": {
+   "index": 6,
+   "file": "campfire_ring_32.png",
+   "nontransparent_pixels": 144,
+   "bbox32": [
+    6,
+    9,
+    26,
+    21
+   ],
+   "iso_label_region_clear": true
+  },
+  "wooden_crate": {
+   "index": 7,
+   "file": "wooden_crate_32.png",
+   "nontransparent_pixels": 426,
+   "bbox32": [
+    4,
+    4,
+    27,
+    27
+   ],
+   "iso_label_region_clear": true
+  },
+  "stone_pedestal": {
+   "index": 8,
+   "file": "stone_pedestal_32.png",
+   "nontransparent_pixels": 424,
+   "bbox32": [
+    4,
+    3,
+    27,
+    28
+   ],
+   "iso_label_region_clear": true
+  },
+  "arrow_target": {
+   "index": 9,
+   "file": "arrow_target_32.png",
+   "nontransparent_pixels": 220,
+   "bbox32": [
+    8,
+    5,
+    23,
+    26
+   ],
+   "iso_label_region_clear": true
+  }
+ },
+ "failures": {}
+}
